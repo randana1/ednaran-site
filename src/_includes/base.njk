@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>{{ title or "עדנה | ליווי וייעוץ למשפחות באלצהיימר ודמנציה" }}</title>
-  <meta name="description" content="{{ lead or 'עדנה - ליווי אישי, מקצועי ומעשי למשפחות המלוות חולי אלצהיימר ודמנציה.' }}">
+  <title>{{ title or "עדנה | ליווי וייעוץ למשפחות המטפלות בחולי אלצהיימר ודמנציה" }}</title>
+  <meta name="description" content="{{ lead or 'עדנה - ליווי אישי, מקצועי ומעשי למשפחות המטפלות בחולי אלצהיימר ודמנציה.' }}">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 
   <style>
-
     :root {
       --bg-color: #fdfbf7;
       --card-bg: #ffffff;
@@ -54,18 +53,33 @@
     .nav-container {
       max-width: 1250px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .logo-link img {
+      height: 46px;
+      width: auto;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .logo {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--primary);
       text-decoration: none;
-      cursor: pointer;
+      line-height: 1.3;
     }
 
     .menu-toggle {
@@ -108,9 +122,9 @@
       padding: 0 1.25rem;
     }
 
-    
-
-    .page-section { animation: fadeIn 0.25s ease-in-out; }
+    .page-section {
+      animation: fadeIn 0.25s ease-in-out;
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -141,7 +155,6 @@
       margin: 0 auto;
     }
 
-    /* מקטע שירותים קומפקטי ומוצנע */
     .compact-services {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -191,7 +204,6 @@
       text-decoration: underline;
     }
 
-    /* שורת קישור מעוצבת למסע האישי */
     .story-link-bar {
       background: var(--primary-light);
       border: 1px dashed var(--border-accent);
@@ -464,7 +476,6 @@
       font-size: 1rem;
     }
 
-    /* מסגרת מעוצבת לתמונה האישית של עדנה ורן */
     .story-photo-wrapper {
       background: #ffffff;
       border: 1px solid var(--border-accent);
@@ -551,39 +562,6 @@
       font-size: 0.95rem;
     }
 
-    .video-container {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin: 1.75rem 0;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #000;
-    }
-
-    .video-description {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .video-description a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .video-description a:hover {
-      text-decoration: underline;
-    }
-
     .support-section {
       background: #ffffff;
       border: 1px solid var(--border-accent);
@@ -598,7 +576,7 @@
       margin-bottom: 1.25rem;
     }
 
-    .support-header h2 {
+    .support-header h2, .support-header h3 {
       font-size: 1.35rem;
       color: #1c1917;
       margin-bottom: 0.4rem;
@@ -678,7 +656,6 @@
       font-size: 0.88rem;
     }
 
-    /* התאמות מובייל */
     @media (max-width: 900px) {
       .menu-toggle {
         display: block;
@@ -759,14 +736,16 @@
         grid-template-columns: 1fr;
       }
     }
-  
   </style>
 </head>
 <body>
 
   <header>
     <div class="nav-container">
-      <a href="/" class="logo">עדנה | ליווי באלצהיימר ודמנציה</a>
+      <a href="/" class="logo-link">
+        <img src="/assets/logo.jpg" alt="עדנה - ליווי וייעוץ למשפחות המטפלות בחולי אלצהיימר ודמנציה">
+        <span class="logo">עדנה | ליווי וייעוץ למשפחות המטפלות בחולי אלצהיימר ודמנציה</span>
+      </a>
       <button class="menu-toggle" onclick="toggleMenu()" aria-label="תפריט ניווט">☰</button>
       <nav id="mainNav">
         <a href="/">עמוד הבית</a>
@@ -791,7 +770,7 @@
   </main>
 
   <footer>
-    <p>© עדנה | ליווי וייעוץ למשפחות באלצהיימר ודמנציה. כל הזכויות שמורות.<br>
+    <p>© עדנה | ליווי וייעוץ למשפחות המטפלות בחולי אלצהיימר ודמנציה. כל הזכויות שמורות.<br>
     המידע באתר נועד להדרכה והעשרה ואינו מהווה תחליף לייעוץ רפואי או משפטי פרטני.</p>
   </footer>
 
