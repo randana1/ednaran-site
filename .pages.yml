@@ -1,0 +1,138 @@
+media:
+  input: assets
+  output: /assets
+content:
+  - name: guides
+    label: Guides
+    type: collection
+    path: src/guides
+    filename: "{primary}.md"
+    fields:
+      - name: layout
+        type: string
+      - name: badge
+        type: string
+      - name: title
+        type: string
+      - name: nav_title
+        type: string
+      - name: card_title
+        type: string
+      - name: lead
+        type: text
+      - name: card_summary
+        type: text
+      - name: order
+        type: number
+      - name: featured
+        type: boolean
+      - name: support_title
+        type: string
+      - name: support_desc
+        type: text
+      - name: body
+        type: rich-text
+  - name: about_story
+    label: About Story
+    type: file
+    path: src/about-story.md
+    fields:
+      - name: layout
+        type: string
+      - name: badge
+        type: string
+      - name: title
+        type: string
+      - name: lead
+        type: text
+      - name: photo
+        type: image
+      - name: photo_caption
+        type: string
+      - name: support_title
+        type: string
+      - name: support_desc
+        type: text
+      - name: body
+        type: rich-text
+  - name: stage_1
+    label: Stage 1
+    type: file
+    path: src/stages/stage-1.md
+    fields:
+      - name: layout
+        type: string
+      - name: stage_num
+        type: string
+      - name: title
+        type: string
+      - name: nav_title
+        type: string
+      - name: card_title
+        type: string
+      - name: lead
+        type: text
+      - name: card_summary
+        type: text
+      - name: order
+        type: number
+      - name: support_title
+        type: string
+      - name: support_desc
+        type: text
+      - name: body
+        type: rich-text
+  - name: stage_2
+    label: Stage 2
+    type: file
+    path: src/stages/stage-2.md
+    fields:
+      - name: layout
+        type: string
+      - name: stage_num
+        type: string
+      - name: title
+        type: string
+      - name: nav_title
+        type: string
+      - name: card_title
+        type: string
+      - name: lead
+        type: text
+      - name: card_summary
+        type: text
+      - name: order
+        type: number
+      - name: support_title
+        type: string
+      - name: support_desc
+        type: text
+      - name: body
+        type: rich-text
+  - name: stage_3
+    label: Stage 3
+    type: file
+    path: src/stages/stage-3.md
+    fields:
+      - name: layout
+        type: string
+      - name: stage_num
+        type: string
+      - name: title
+        type: string
+      - name: nav_title
+        type: string
+      - name: card_title
+        type: string
+      - name: lead
+        type: text
+      - name: card_summary
+        type: text
+      - name: order
+        type: number
+      - name: support_title
+        type: string
+      - name: support_desc
+        type: text
+      - name: body
+        type: rich-text
