@@ -1,0 +1,45 @@
+---
+layout: base.njk
+---
+<div class="page-section">
+  <a href="/" class="back-btn" style="text-decoration:none;">&rarr; חזרה לעמוד הבית</a>
+
+  <header class="article-header">
+    {% if stage_num %}
+      <span class="stage-num">{{ stage_num }}</span>
+    {% elif badge %}
+      <span class="guide-badge">{{ badge }}</span>
+    {% endif %}
+    <h1>{{ title }}</h1>
+    {% if lead %}
+      <p class="lead-paragraph">{{ lead }}</p>
+    {% endif %}
+  </header>
+
+  <article class="article-body">
+    {% if photo %}
+      <div class="story-photo-wrapper">
+        <div class="story-photo-container">
+          <img src="{{ photo }}" alt="{{ photo_caption or title }}">
+        </div>
+        {% if photo_caption %}
+          <div class="story-photo-caption">{{ photo_caption }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {{ content | safe }}
+
+    <section class="support-section">
+      <div class="support-header">
+        <h3>{{ support_title or "זקוקים להכוונה וליווי מותאם לביתכם?" }}</h3>
+        <p>{{ support_desc or "השאירו פרטים לשיחת היכרות וייעוץ ממוקד, ונחשוב יחד איך להקל על השגרה בבית." }}</p>
+      </div>
+      <form class="contact-form" onsubmit="handleFormSubmit(event, '{{ title }}')">
+        <div><input type="text" name="name" required placeholder="שם מלא"></div>
+        <div><input type="tel" name="phone" required placeholder="טלפון לחזרה"></div>
+        <div class="form-group-full"><button type="submit">לתיאום שיחת ייעוץ בוואטסאפ</button></div>
+      </form>
+    </section>
+  </article>
+</div>

@@ -1,0 +1,112 @@
+---
+layout: base.njk
+title: "עדנה | ליווי וייעוץ למשפחות באלצהיימר ודמנציה"
+lead: "עדנה - ליווי אישי, מקצועי ומעשי למשפחות המלוות חולי אלצהיימר ודמנציה. בניית תוכנית פעולה לשגרת הבית, מניעת שחיקה וייעוץ ממוקד."
+---
+<div class="page-section">
+  <div class="hero">
+    <h1>עדנה | ליווי וייעוץ למשפחות באלצהיימר ודמנציה</h1>
+    <p>מורה דרך מעשי, תמיכה אישית והכוונה מקצועית לשגרת הבית והמשפחה. שותף מנוסה לדרך שמסייע בבניית סביבה בטוחה, שקטה ומכבדת.</p>
+  </div>
+
+  <!-- מקטע שירותים מוצנע וקומפקטי -->
+  <section class="compact-services">
+    <div class="compact-service-card">
+      <div>
+        <h3><span>📍</span> ייעוץ והכוונת דרך ממוקדת</h3>
+        <p>מיפוי המצב הנוכחי, איתור צרכים דחופים ובניית תוכנית פעולה ביתית מיידית.</p>
+      </div>
+      <button class="compact-service-btn" onclick="document.getElementById('contactArea').scrollIntoView({behavior:'smooth'})">לפרטים ותיאום שיחה &larr;</button>
+    </div>
+    
+    <div class="compact-service-card">
+      <div>
+        <h3><span>🤝</span> ליווי מתמשך לשגרת הבית</h3>
+        <p>סיוע בהתמודדות עם התנהגויות מאתגרות, סדר יום רגוע ומניעת שחיקת המטפל.</p>
+      </div>
+      <button class="compact-service-btn" onclick="document.getElementById('contactArea').scrollIntoView({behavior:'smooth'})">לבדיקת התאמה לליווי &larr;</button>
+    </div>
+  </section>
+
+  <!-- שורת המעבר למאמר על המסע האישי -->
+  <div class="story-link-bar" onclick="window.location.href='/about-story/'">
+    <a href="/about-story/">
+      <span>✦</span> על הדרך שעברנו יחד: המסע האישי שלי כמטפל לצד אימי עדנה &larr;
+    </a>
+  </div>
+
+  <!-- באנר מודגש: מסיכת החמצן -->
+  <section class="spotlight-banner">
+    <div class="spotlight-content">
+      <span class="spotlight-tag">עיקרון הברזל של הטיפול</span>
+      <h2 class="spotlight-title">קודם כל מסיכת החמצן: הטיפול באלצהיימר מתחיל בבן הזוג המטפל</h2>
+      <p class="spotlight-desc">
+        הגורם המשפיע ביותר על איכות חייו וביטחונו של האדם עם אלצהיימר הוא בריאותו של בן הזוג שמטפל בו 24/7. אם המטפל קורס – כל המערך המשפחתי מתפרק. דאגה לעצמך אינה אנוכיות, היא תנאי הישרדות.
+      </p>
+    </div>
+    <div>
+      <a href="/guides/caregiver-oxygen/" class="spotlight-btn" style="display:inline-block; text-decoration:none;">לקריאת המאמר המלא &larr;</a>
+    </div>
+  </section>
+
+  <!-- חלק 1: מסע המחלה לפי שלבים -->
+  <h2 class="section-title">מסע המחלה – מורה דרך לפי שלבים</h2>
+  <p class="section-subtitle">הבנת התקדמות המחלה הכרונולוגית, זיהוי המאפיינים הייחודיים והיערכות מותאמת לכל שלב.</p>
+  
+  <div class="stages-grid">
+    {% for stage in collections.stages %}
+    <article class="stage-card">
+      <div>
+        <span class="stage-num">{{ stage.data.stage_num }}</span>
+        <h4>{{ stage.data.card_title }}</h4>
+        <p>{{ stage.data.card_summary }}</p>
+      </div>
+      <a href="{{ stage.url }}" class="btn-read" style="text-decoration:none;">לקריאת מדריך {{ stage.data.stage_num }} &larr;</a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <!-- חלק 2: מדריכים מעשיים לשגרה -->
+  <h2 class="section-title">מדריכים מעשיים וכלים לשגרה</h2>
+  <p class="section-subtitle">נושאי עומק ממוקדים לניהול היומיום, מיצוי זכויות, משפט ודילמות משפחתיות.</p>
+
+  <div class="guides-grid">
+    {% for guide in collections.guides %}
+    <article class="guide-card" {% if guide.data.featured %}style="border-top: 3px solid var(--primary);"{% endif %}>
+      <div>
+        <span class="guide-badge">{{ guide.data.badge }}</span>
+        <h4>{{ guide.data.card_title }}</h4>
+        <p>{{ guide.data.card_summary }}</p>
+      </div>
+      <a href="{{ guide.url }}" class="btn-read" style="text-decoration:none;">לקריאת המדריך המלא &larr;</a>
+    </article>
+    {% endfor %}
+  </div>
+
+  <section class="support-section" id="contactArea">
+    <div class="support-header">
+      <h2>לתיאום שיחת ייעוץ וליווי אישי למשפחה</h2>
+      <p>המסע הזה לא חייב להיות מבודד ומתיש. אם אתם זקוקים לשיחת ייעוץ ממוקדת למיפוי הצרכים, או לליווי מתמשך בבניית שגרה ביתית שקטה – השאירו פרטים ונחזור אליכם לשיחה ראשונית.</p>
+    </div>
+    <form class="contact-form" onsubmit="handleFormSubmit(event, 'עמוד הבית - תיאום ליווי')">
+      <div>
+        <label style="display:block; margin-bottom: 0.3rem; font-size: 0.88rem;">שם מלא</label>
+        <input type="text" name="name" required placeholder="שמכם">
+      </div>
+      <div>
+        <label style="display:block; margin-bottom: 0.3rem; font-size: 0.88rem;">טלפון לחזרה</label>
+        <input type="tel" name="phone" required placeholder="050-0000000">
+      </div>
+      <div class="form-group-full">
+        <label style="display:block; margin-bottom: 0.3rem; font-size: 0.88rem;">באיזה נושא או אתגר תרצו שנתמקד? (אופציונלי)</label>
+        <textarea name="details" placeholder="שיחת ייעוץ ממוקדת / ליווי מתמשך לשגרת הבית / התמודדות עם שחיקה..."></textarea>
+      </div>
+      <div class="form-group-full">
+        <button type="submit">שליחת פנייה לתיאום ייעוץ בוואטסאפ</button>
+      </div>
+    </form>
+    <a href="https://wa.me/972523848555?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A2%D7%93%D7%A0%D7%94%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%95%D7%9C%D7%99%D7%95%D7%95%D7%99%20%D7%90%D7%99%D7%A9%D7%99" class="whatsapp-btn" target="_blank" rel="noopener">
+      <span>💬</span> פנייה שקטה בוואטסאפ לתיאום ליווי
+    </a>
+  </section>
+</div>
