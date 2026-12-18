@@ -58,6 +58,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .logo-link {
@@ -94,26 +95,101 @@
       line-height: 1;
     }
 
+    /* ==========================================
+       תפריט ראשי + תפריטים נפתחים (Dropdowns)
+       ========================================== */
     nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    nav a {
+    nav > a,
+    .dropdown-toggle {
       text-decoration: none;
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      padding: 0.2rem 0.4rem;
-      border-radius: 4px;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
       transition: color 0.2s, background 0.2s;
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
     }
 
-    nav a:hover {
+    nav > a:hover,
+    .dropdown-toggle:hover,
+    .nav-dropdown.open .dropdown-toggle {
       color: var(--primary);
       background-color: var(--primary-light);
+    }
+
+    .dropdown-arrow {
+      font-size: 0.72rem;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 235px;
+      background: #ffffff;
+      border: 1px solid var(--border-accent);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      padding: 0.4rem;
+      z-index: 200;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-top: 0.25rem;
+    }
+
+    .dropdown-menu a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      transition: background 0.18s, color 0.18s;
+      display: block;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .dropdown-menu a.highlight-link {
+      color: var(--primary);
+      font-weight: 700;
+      background-color: #fdf6ed;
+      border: 1px solid #f0dac7;
+      margin-bottom: 0.2rem;
+    }
+
+    /* במחשב: פתיחה במעבר עכבר (Hover) */
+    @media (min-width: 961px) {
+      .nav-dropdown:hover .dropdown-menu,
+      .nav-dropdown:focus-within .dropdown-menu {
+        display: flex;
+        animation: fadeIn 0.16s ease-out;
+      }
+
+      .nav-dropdown:hover .dropdown-arrow {
+        transform: rotate(180deg);
+      }
     }
 
     .main-container {
@@ -656,7 +732,8 @@
       font-size: 0.88rem;
     }
 
-    @media (max-width: 900px) {
+    /* התאמות מובייל וטאבלט */
+    @media (max-width: 960px) {
       .menu-toggle {
         display: block;
       }
@@ -665,11 +742,12 @@
         display: none;
         width: 100%;
         flex-direction: column;
+        align-items: stretch;
         background: #ffffff;
         border-top: 1px solid var(--border);
         padding: 0.75rem 0 0.5rem;
-        margin-top: 0.75rem;
-        gap: 0.4rem;
+        margin-top: 0.5rem;
+        gap: 0.25rem;
       }
 
       nav.open {
@@ -677,10 +755,33 @@
         animation: fadeIn 0.2s ease-in-out;
       }
 
-      nav a {
-        font-size: 0.95rem;
-        padding: 0.55rem 0.75rem;
+      nav > a,
+      .dropdown-toggle {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 1rem;
+        padding: 0.65rem 0.75rem;
         border-bottom: 1px solid #f5ede6;
+        border-radius: 0;
+      }
+
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-right: 3px solid var(--border-accent);
+        border-radius: 0;
+        background: var(--primary-light);
+        margin: 0 0.75rem 0.5rem 0;
+        padding: 0.35rem 0.5rem;
+      }
+
+      .nav-dropdown.open .dropdown-menu {
+        display: flex;
+      }
+
+      .nav-dropdown.open .dropdown-arrow {
+        transform: rotate(180deg);
       }
 
       .compact-services {
@@ -747,20 +848,70 @@
         <span class="logo">עדנה | ליווי וייעוץ למשפחות המטפלות בחולי אלצהיימר ודמנציה</span>
       </a>
       <button class="menu-toggle" onclick="toggleMenu()" aria-label="תפריט ניווט">☰</button>
+      
       <nav id="mainNav">
         <a href="/">עמוד הבית</a>
-        <a href="/about-story/">על הדרך שעברנו יחד</a>
-        <a href="/guides/caregiver-oxygen/" style="color: var(--primary); font-weight: 700;">★ דאגה לבן הזוג המטפל</a>
-        {% for stage in collections.stages %}
-          {% if stage.data.nav_title %}
-            <a href="{{ stage.url }}">{{ stage.data.nav_title }}</a>
-          {% endif %}
-        {% endfor %}
-        {% for guide in collections.guides %}
-          {% if guide.fileSlug != "caregiver-oxygen" and guide.data.nav_title %}
-            <a href="{{ guide.url }}">{{ guide.data.nav_title }}</a>
-          {% endif %}
-        {% endfor %}
+        <a href="/about-story/">על עדנה והשליחות</a>
+
+        <!-- קבוצה 1: מסע המחלה לפי שלבים -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" onclick="toggleDropdown(this)">
+            מסע המחלה <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            {% for stage in collections.stages %}
+              {% if stage.data.nav_title %}
+                <a href="{{ stage.url }}">{{ stage.data.nav_title }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- קבוצה 2: טיפול יומיומי ושגרה -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" onclick="toggleDropdown(this)">
+            טיפול יומיומי ושגרה <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            {% set dailySlugs = ["sundowning", "sleep-and-night", "nutrition", "bathing", "living-alone", "foreign-caregiver", "driving"] %}
+            {% for guide in collections.guides %}
+              {% if guide.fileSlug in dailySlugs and guide.data.nav_title %}
+                <a href="{{ guide.url }}">{{ guide.data.nav_title }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- קבוצה 3: משפחה, רגש וחוסן -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" onclick="toggleDropdown(this)">
+            משפחה, רגש וחוסן <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="/guides/caregiver-oxygen/" class="highlight-link">★ דאגה לבן הזוג המטפל</a>
+            {% set familySlugs = ["sharing-diagnosis", "intimacy", "grandchildren", "siblings-conflicts", "holidays-and-events"] %}
+            {% for guide in collections.guides %}
+              {% if guide.fileSlug in familySlugs and guide.data.nav_title %}
+                <a href="{{ guide.url }}">{{ guide.data.nav_title }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- קבוצה 4: זכויות, משפט וחירום -->
+        <div class="nav-dropdown">
+          <button type="button" class="dropdown-toggle" onclick="toggleDropdown(this)">
+            זכויות, משפט וחירום <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            {% set rightsSlugs = ["bituach-leumi", "power-of-attorney", "decisions", "er-and-hospital", "facility"] %}
+            {% for guide in collections.guides %}
+              {% if guide.fileSlug in rightsSlugs and guide.data.nav_title %}
+                <a href="{{ guide.url }}">{{ guide.data.nav_title }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -778,6 +929,15 @@
     function toggleMenu() {
       const nav = document.getElementById('mainNav');
       nav.classList.toggle('open');
+    }
+
+    function toggleDropdown(btn) {
+      if (window.innerWidth <= 960) {
+        const parent = btn.parentElement;
+        const isOpen = parent.classList.contains('open');
+        document.querySelectorAll('.nav-dropdown').forEach(el => el.classList.remove('open'));
+        if (!isOpen) parent.classList.add('open');
+      }
     }
 
     function handleFormSubmit(e, sourceSection) {
