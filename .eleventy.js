@@ -12,8 +12,8 @@ module.exports = function(eleventyConfig) {
   return {
     dir: {
       input: "src",
-      output: "_site",
-      includes: "_includes/_includes"
+      includes: "_includes",
+      output: "_site"
     }
   };
 };
