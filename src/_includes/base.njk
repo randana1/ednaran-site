@@ -1,5 +1,36 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+<style>
+  header,
+  .site-header,
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    overflow: visible;
+  }
+
+  .nav-dropdown {
+    position: relative;
+    z-index: 1001;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    z-index: 2000;
+  }
+
+  main,
+  .page-section,
+  .article-header,
+  .back-btn,
+  .guide-badge,
+  .stage-num {
+    position: relative;
+    z-index: 1;
+  }
+</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
