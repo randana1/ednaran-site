@@ -5,9 +5,32 @@ lead: מורה דרך מעשי, תמיכה אישית והכוונה מקצוע�
 ---
 
 <div class="page-section">
-  <div class="hero" style="padding: 0; overflow: hidden; background: #FDFBF7;">
-    <img src="/assets/hero-banner.jpg" alt="עדנה | ליווי וייעוץ למשפחות המטפלות בחולי אלצהיימר ודמנציה" style="width: 100%; height: auto; display: block;">
-  </div>
+  <section class="personal-hero" aria-label="היכרות אישית">
+    <div class="personal-hero__text">
+      <span class="personal-hero__tag">נעים להכיר, רן דנה • האדם שמאחורי עדנה</span>
+      <h1>הדרך האישית שלי בליווי הורים, והכלים שבניתי למשפחות</h1>
+      <p>
+        הגעתי לליווי משפחות מתוך החיים עצמם — מתוך השנים שליוויתי את ההורים שלי,
+        עדנה ושמעון דנה (לצד אחותי עינת), בתוך הדילמות, האחריות והשחיקה היומיומית.
+      </p>
+      <p>
+        כל המדריכים המלאים זמינים לכם עכשיו בתפריט העליון, וכאן אפשר להכיר אותי מקרוב,
+        לקרוא על הסיפור האישי או לתאם שיחת היכרות שקטה.
+      </p>
+      <div class="personal-hero__actions">
+        <a href="/about/" class="btn-primary-link">הסיפור האישי והקמת עדנה ←</a>
+        <a href="#contact-home" class="btn-secondary-link">לתיאום שיחת היכרות וייעוץ ←</a>
+      </div>
+    </div>
+
+    <div class="personal-hero__media">
+      <img
+        src="/assets/ran-profile.png"
+        alt="רן דנה"
+        class="personal-hero__img"
+      >
+    </div>
+  </section>
 
   <div class="compact-services">
     <div class="compact-service-card">
@@ -17,74 +40,111 @@ lead: מורה דרך מעשי, תמיכה אישית והכוונה מקצוע�
       </div>
       <a href="#contact-home" class="compact-service-btn" style="text-decoration: none;">לתיאום שיחה ללא עלות ←</a>
     </div>
+
     <div class="compact-service-card">
       <div>
         <h3>🤝 שלב 2: ליווי מתמשך לשגרת הבית</h3>
-        <p>לאחר השיחה הראשונית ניתן להמשיך לליווי קבוע – פגישה אחת לשבועיים בעלות של 300 ש"ח לפגישה. סיוע בהתמודדות עם התנהגויות מאתגרות, סדר יום רגוע ומניעת שחיקת המטפל.</p>
+        <p>לאחר השיחה הראשונית ניתן להמשיך לליווי קבוע — פגישה אחת לשבועיים בעלות של 300 ש"ח לפגישה. סיוע בהתמודדות עם התנהגויות מאתגרות, סדר יום רגוע ומניעת שחיקת המטפל.</p>
       </div>
       <a href="#contact-home" class="compact-service-btn" style="text-decoration: none;">לפרטים ותיאום המשך ←</a>
     </div>
   </div>
 
-  <div class="story-link-bar" onclick="window.location.href='/about-story/'" style="display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer;">
-    <img src="/assets/ran-profile.png" alt="רן דנה" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex-shrink: 0;">
-    <a href="/about-story/">להכיר את הדרך האישית שלי והתובנות שהובילו להקמת "עדנה" ←</a>
-  </div>
-
-  <div class="spotlight-banner">
-    <div class="spotlight-content">
-      <span class="spotlight-tag">★ קריאת חובה לבני משפחה</span>
-      <h2 class="spotlight-title">מסכת החמצן של בן הזוג המטפל: איך לשמור על עצמך לאורך הדרך</h2>
-      <p class="spotlight-desc">הטיפול בבן זוג עם דמנציה הוא מרתון רגשי ופיזי. מדריך מעשי לזיהוי שחיקה, הצבת גבולות בריאים וגיוס עזרה בלי רגשות אשם.</p>
-    </div>
-    <button class="spotlight-btn" onclick="window.location.href='/guides/caregiver-oxygen/'">לקריאת המדריך המלא ←</button>
-  </div>
-
-  <h2 class="section-title">מסע המחלה לפי שלבים</h2>
-  <p class="section-subtitle">הבנת השלב שבו נמצא יקירכם עוזרת להיערך נכון, להפחית חרדה ולקבל החלטות מדויקות.</p>
-  <div class="stages-grid">
-    {% for stage in collections.stages %}
-      <div class="stage-card">
-        <div>
-          <span class="stage-num">שלב {{ stage.data.order }}</span>
-          <h4>{{ stage.data.card_title or stage.data.title }}</h4>
-          <p>{{ stage.data.card_summary or stage.data.lead }}</p>
-        </div>
-        <button class="btn-read" onclick="window.location.href='{{ stage.url }}'">להיכרות עם השלב ודרכי התמודדות ←</button>
-      </div>
-    {% endfor %}
-  </div>
-
-  <h2 class="section-title">מדריכים מעשיים לשגרה</h2>
-  <p class="section-subtitle">כלים יישומיים להתמודדות יומיומית בבית, תקשורת מקרבת ומיצוי זכויות.</p>
-  <div class="guides-grid">
-    {% for guide in collections.guides %}
-      <div class="guide-card">
-        <div>
-          <span class="guide-badge">{{ guide.data.badge or "מדריך מעשי" }}</span>
-          <h4>{{ guide.data.card_title or guide.data.title }}</h4>
-          <p>{{ guide.data.card_summary or guide.data.lead }}</p>
-        </div>
-        <button class="btn-read" onclick="window.location.href='{{ guide.url }}'">לקריאת המדריך ←</button>
-      </div>
-    {% endfor %}
-  </div>
-
-  <div id="contact-home" class="support-section">
+  <section id="contact-home" class="support-section" style="margin-top: 2.5rem;">
     <div class="support-header">
-      <h2>לא צריך לעבור את הדרך הזו לבד</h2>
-      <p>השאירו פרטים ונחזור אליכם לשיחת היכרות קשובה, ללא התחייבות, כדי להבין יחד איך אפשר להקל עליכם כבר עכשיו.</p>
+      <h3>תיאום שיחת היכרות וייעוץ</h3>
+      <p>השאירו פרטים לשיחה קצרה וממוקדת ונחשוב יחד איך להקל על השגרה בבית.</p>
     </div>
-    <form class="contact-form" onsubmit="handleFormSubmit(event, 'עמוד הבית')">
-      <input type="text" name="name" placeholder="שם מלא" required>
-      <input type="tel" name="phone" placeholder="טלפון לחזרה" required>
-      <div class="form-group-full">
-        <textarea name="details" placeholder="כמה מילים על המצב או השאלה המרכזית (לא חובה)"></textarea>
-      </div>
-      <div class="form-group-full">
-        <button type="submit">שליחת פנייה בוואטסאפ לתיאום שיחה</button>
-      </div>
+    <form class="contact-form" onsubmit="handleFormSubmit(event, 'דף הבית')">
+      <div><input type="text" name="name" required placeholder="שם מלא"></div>
+      <div><input type="tel" name="phone" required placeholder="טלפון לחזרה"></div>
+      <div class="form-group-full"><button type="submit">לתיאום שיחת ייעוץ בוואטסאפ</button></div>
     </form>
-    <a href="https://wa.me/972523848555" target="_blank" class="whatsapp-btn">💬 או שלחו הודעה ישירה בוואטסאפ</a>
-  </div>
+  </section>
 </div>
+
+<style>
+  .personal-hero {
+    display: grid;
+    grid-template-columns: 1.15fr minmax(280px, 440px);
+    gap: 2.5rem;
+    align-items: center;
+    background: #faf6f0;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 20px;
+    padding: 2.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .personal-hero__tag {
+    display: inline-block;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: #f1e9dd;
+    margin-bottom: 0.9rem;
+  }
+
+  .personal-hero__text h1 {
+    margin: 0 0 1rem;
+    line-height: 1.25;
+  }
+
+  .personal-hero__text p {
+    margin: 0 0 0.9rem;
+    line-height: 1.75;
+  }
+
+  .personal-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .btn-primary-link,
+  .btn-secondary-link {
+    display: inline-block;
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .btn-primary-link {
+    background: #8c3b19;
+    color: #fff;
+  }
+
+  .btn-secondary-link {
+    background: #fff;
+    color: #8c3b19;
+    border: 1px solid #8c3b19;
+  }
+
+  .personal-hero__media {
+    width: 100%;
+  }
+
+  .personal-hero__img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 16px;
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .personal-hero {
+      grid-template-columns: 1fr;
+      padding: 1.35rem;
+      gap: 1.5rem;
+    }
+
+    .personal-hero__img {
+      aspect-ratio: 1 / 1;
+      max-height: 400px;
+    }
+  }
+</style>
