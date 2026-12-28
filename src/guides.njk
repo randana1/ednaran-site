@@ -1,0 +1,192 @@
+---
+layout: base.njk
+title: המדריך המלא | שלבי המחלה ומדריכי ההתמודדות | עדנה
+lead: כל המידע והכלים המעשיים למשפחות המטפלות — מסע המחלה, הדאגה למטפל העיקרי, שגרה, רגש, זכויות וחירום.
+permalink: /guides/
+---
+
+<div class="page-section guides-hub">
+  <a href="/" class="back-btn" style="text-decoration: none;">&rarr; חזרה לעמוד הבית</a>
+
+  <header class="guides-hub__header">
+    <h1>המדריך המלא: שלבי המחלה ומדריכי ההתמודדות</h1>
+    <p>כאן ריכזנו את כל המדריכים לפי סדר הקריאה המומלץ — כדי שתמצאו במהירות את מה שרלוונטי לשלב שבו אתם נמצאים.</p>
+  </header>
+
+  {# 1. מסע המחלה / שלבי המחלה #}
+  <section class="guides-group" id="stages">
+    <h2>🧭 שלבי המחלה ומסע ההתמודדות</h2>
+    <div class="guides-grid">
+      {% for guide in guides %}
+        {% if guide.category == "מסע המחלה" or guide.category == "שלבי המחלה" %}
+          <a href="{{ guide.url }}" class="guide-card">
+            <h3>{{ guide.title }}</h3>
+            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
+            <span class="guide-card__link">לקריאת המדריך ←</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {# 2. הדגשה מיוחדת: הדאגה לבן/בת הזוג המטפל/ת #}
+  <section class="guides-group guides-group--highlight" id="caregiver">
+    <span class="guides-group__badge">דגש מיוחד</span>
+    <h2>🤍 הדאגה לבן הזוג המטפל ולמטפל העיקרי</h2>
+    <p class="guides-group__intro">
+      הטיפול היומיומי הוא מרתון רגשי ופיזי. לפני שמתפנים לטפל בכל השאר, חשוב לבנות קרקע יציבה, גבולות בריאים ותמיכה גם למי שמחזיק את הבית.
+    </p>
+    <div class="guides-grid">
+      {% for guide in guides %}
+        {% if guide.category == "הדאגה למטפל" or guide.slug == "caregiver" or "מטפל" in guide.title %}
+          <a href="{{ guide.url }}" class="guide-card guide-card--highlight">
+            <h3>{{ guide.title }}</h3>
+            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
+            <span class="guide-card__link">לקריאת המדריך ←</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {# 3. שאר המדריכים לפי הקטגוריות בבאנר הראשי #}
+  <section class="guides-group" id="daily-care">
+    <h2>🏠 טיפול יומיומי ושגרה</h2>
+    <div class="guides-grid">
+      {% for guide in guides %}
+        {% if guide.category == "טיפול יומיומי ושגרה" %}
+          <a href="{{ guide.url }}" class="guide-card">
+            <h3>{{ guide.title }}</h3>
+            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
+            <span class="guide-card__link">לקריאת המדריך ←</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="guides-group" id="family-resilience">
+    <h2>💬 משפחה, רגש וחוסן</h2>
+    <div class="guides-grid">
+      {% for guide in guides %}
+        {% if guide.category == "משפחה, רגש וחוסן" %}
+          <a href="{{ guide.url }}" class="guide-card">
+            <h3>{{ guide.title }}</h3>
+            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
+            <span class="guide-card__link">לקריאת המדריך ←</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="guides-group" id="rights-emergency">
+    <h2>⚖️ זכויות, משפט וחירום</h2>
+    <div class="guides-grid">
+      {% for guide in guides %}
+        {% if guide.category == "זכויות, משפט וחירום" %}
+          <a href="{{ guide.url }}" class="guide-card">
+            <h3>{{ guide.title }}</h3>
+            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
+            <span class="guide-card__link">לקריאת המדריך ←</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<style>
+  .guides-hub__header {
+    margin: 1.5rem 0 2rem;
+  }
+
+  .guides-hub__header h1 {
+    margin: 0 0 0.65rem;
+  }
+
+  .guides-hub__header p {
+    margin: 0;
+    line-height: 1.7;
+    max-width: 65ch;
+  }
+
+  .guides-group {
+    margin-bottom: 2.5rem;
+  }
+
+  .guides-group h2 {
+    margin: 0 0 1rem;
+  }
+
+  .guides-group--highlight {
+    background: #faf6f0;
+    border: 2px solid #8c3b19;
+    border-radius: 20px;
+    padding: 1.75rem;
+  }
+
+  .guides-group__badge {
+    display: inline-block;
+    background: #8c3b19;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+  }
+
+  .guides-group__intro {
+    margin: 0 0 1.25rem;
+    line-height: 1.7;
+    max-width: 65ch;
+  }
+
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 1.35rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  .guide-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .guide-card p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  .guide-card__link {
+    font-weight: 600;
+    color: #8c3b19;
+  }
+
+  @media (max-width: 640px) {
+    .guides-group--highlight {
+      padding: 1.25rem;
+    }
+  }
+</style>
