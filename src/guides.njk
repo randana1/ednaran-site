@@ -1,192 +1,98 @@
 ---
 layout: base.njk
 title: המדריך המלא | שלבי המחלה ומדריכי ההתמודדות | עדנה
-lead: כל המידע והכלים המעשיים למשפחות המטפלות — מסע המחלה, הדאגה למטפל העיקרי, שגרה, רגש, זכויות וחירום.
+lead: כל המידע והכלים המעשיים למשפחות המטפלות — שלושת שלבי המחלה, הדאגה לבן הזוג המטפל וכל מדריכי ההתמודדות.
 permalink: /guides/
 ---
 
-<div class="page-section guides-hub">
+<div class="page-section">
   <a href="/" class="back-btn" style="text-decoration: none;">&rarr; חזרה לעמוד הבית</a>
 
-  <header class="guides-hub__header">
+  <div class="article-header">
     <h1>המדריך המלא: שלבי המחלה ומדריכי ההתמודדות</h1>
-    <p>כאן ריכזנו את כל המדריכים לפי סדר הקריאה המומלץ — כדי שתמצאו במהירות את מה שרלוונטי לשלב שבו אתם נמצאים.</p>
-  </header>
+    <p class="lead-paragraph">כאן ריכזנו את כל המידע לפי סדר הקריאה המומלץ — שלושת שלבי המחלה, דגש מיוחד על הדאגה לבן הזוג המטפל, ושאר המדריכים לפי הקטגוריות שבבאנר הראשי.</p>
+  </div>
 
-  {# 1. מסע המחלה / שלבי המחלה #}
-  <section class="guides-group" id="stages">
-    <h2>🧭 שלבי המחלה ומסע ההתמודדות</h2>
-    <div class="guides-grid">
-      {% for guide in guides %}
-        {% if guide.category == "מסע המחלה" or guide.category == "שלבי המחלה" %}
-          <a href="{{ guide.url }}" class="guide-card">
-            <h3>{{ guide.title }}</h3>
-            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
-            <span class="guide-card__link">לקריאת המדריך ←</span>
-          </a>
-        {% endif %}
-      {% endfor %}
+  <!-- 1. שלושת שלבי המחלה (קישור לכל שלב בנפרד) -->
+  <h2 class="section-title">🧭 שלבי המחלה ומסע ההתמודדות</h2>
+  <div class="stages-grid">
+    {% for stage in collections.stages %}
+      {% if stage.data.nav_title or stage.data.title %}
+        <a href="{{ stage.url }}" class="stage-card" style="text-decoration: none; color: inherit;">
+          <div>
+            <span class="stage-num">שלב {{ loop.index }}</span>
+            <h4>{{ stage.data.title or stage.data.nav_title }}</h4>
+            {% if stage.data.lead %}<p>{{ stage.data.lead }}</p>{% endif %}
+          </div>
+          <span class="btn-read">לקריאת המדריך ←</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- 2. דגש מיוחד: דאגה לבן הזוג המטפל -->
+  <section class="spotlight-banner" style="margin-top: 1rem;">
+    <div class="spotlight-content">
+      <span class="spotlight-tag">★ דגש מיוחד</span>
+      <h2 class="spotlight-title">דאגה לבן הזוג המטפל ולמטפל העיקרי</h2>
+      <p class="spotlight-desc">
+        הטיפול היומיומי הוא מרתון רגשי ופיזי. לפני שמתפנים לטפל בכל השאר, חשוב לבנות קרקע יציבה, גבולות בריאים ותמיכה גם למי שמחזיק את הבית.
+      </p>
     </div>
+    <a href="/guides/caregiver-oxygen/" class="spotlight-btn" style="text-decoration: none;">לקריאת המדריך המלא ←</a>
   </section>
 
-  {# 2. הדגשה מיוחדת: הדאגה לבן/בת הזוג המטפל/ת #}
-  <section class="guides-group guides-group--highlight" id="caregiver">
-    <span class="guides-group__badge">דגש מיוחד</span>
-    <h2>🤍 הדאגה לבן הזוג המטפל ולמטפל העיקרי</h2>
-    <p class="guides-group__intro">
-      הטיפול היומיומי הוא מרתון רגשי ופיזי. לפני שמתפנים לטפל בכל השאר, חשוב לבנות קרקע יציבה, גבולות בריאים ותמיכה גם למי שמחזיק את הבית.
-    </p>
-    <div class="guides-grid">
-      {% for guide in guides %}
-        {% if guide.category == "הדאגה למטפל" or guide.slug == "caregiver" or "מטפל" in guide.title %}
-          <a href="{{ guide.url }}" class="guide-card guide-card--highlight">
-            <h3>{{ guide.title }}</h3>
-            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
-            <span class="guide-card__link">לקריאת המדריך ←</span>
-          </a>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
+  <!-- 3. טיפול יומיומי ושגרה -->
+  <h2 class="section-title">🏠 טיפול יומיומי ושגרה</h2>
+  <div class="guides-grid">
+    {% set dailySlugs = ["sundowning", "sleep-and-night", "nutrition", "bathing", "living-alone", "foreign-caregiver", "driving"] %}
+    {% for guide in collections.guides %}
+      {% if guide.fileSlug in dailySlugs and (guide.data.nav_title or guide.data.title) %}
+        <a href="{{ guide.url }}" class="guide-card" style="text-decoration: none; color: inherit;">
+          <div>
+            <span class="guide-badge">טיפול יומיומי ושגרה</span>
+            <h4>{{ guide.data.title or guide.data.nav_title }}</h4>
+            {% if guide.data.lead %}<p>{{ guide.data.lead }}</p>{% endif %}
+          </div>
+          <span class="btn-read">לקריאת המדריך ←</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
 
-  {# 3. שאר המדריכים לפי הקטגוריות בבאנר הראשי #}
-  <section class="guides-group" id="daily-care">
-    <h2>🏠 טיפול יומיומי ושגרה</h2>
-    <div class="guides-grid">
-      {% for guide in guides %}
-        {% if guide.category == "טיפול יומיומי ושגרה" %}
-          <a href="{{ guide.url }}" class="guide-card">
-            <h3>{{ guide.title }}</h3>
-            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
-            <span class="guide-card__link">לקריאת המדריך ←</span>
-          </a>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
+  <!-- 4. משפחה, רגש וחוסן -->
+  <h2 class="section-title">💬 משפחה, רגש וחוסן</h2>
+  <div class="guides-grid">
+    {% set familySlugs = ["sharing-diagnosis", "intimacy", "grandchildren", "siblings-conflicts", "holidays-and-events"] %}
+    {% for guide in collections.guides %}
+      {% if guide.fileSlug in familySlugs and (guide.data.nav_title or guide.data.title) %}
+        <a href="{{ guide.url }}" class="guide-card" style="text-decoration: none; color: inherit;">
+          <div>
+            <span class="guide-badge">משפחה, רגש וחוסן</span>
+            <h4>{{ guide.data.title or guide.data.nav_title }}</h4>
+            {% if guide.data.lead %}<p>{{ guide.data.lead }}</p>{% endif %}
+          </div>
+          <span class="btn-read">לקריאת המדריך ←</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
 
-  <section class="guides-group" id="family-resilience">
-    <h2>💬 משפחה, רגש וחוסן</h2>
-    <div class="guides-grid">
-      {% for guide in guides %}
-        {% if guide.category == "משפחה, רגש וחוסן" %}
-          <a href="{{ guide.url }}" class="guide-card">
-            <h3>{{ guide.title }}</h3>
-            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
-            <span class="guide-card__link">לקריאת המדריך ←</span>
-          </a>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="guides-group" id="rights-emergency">
-    <h2>⚖️ זכויות, משפט וחירום</h2>
-    <div class="guides-grid">
-      {% for guide in guides %}
-        {% if guide.category == "זכויות, משפט וחירום" %}
-          <a href="{{ guide.url }}" class="guide-card">
-            <h3>{{ guide.title }}</h3>
-            {% if guide.description %}<p>{{ guide.description }}</p>{% endif %}
-            <span class="guide-card__link">לקריאת המדריך ←</span>
-          </a>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
+  <!-- 5. זכויות, משפט וחירום -->
+  <h2 class="section-title">⚖️ זכויות, משפט וחירום</h2>
+  <div class="guides-grid">
+    {% set rightsSlugs = ["bituach-leumi", "power-of-attorney", "decisions", "er-and-hospital", "facility"] %}
+    {% for guide in collections.guides %}
+      {% if guide.fileSlug in rightsSlugs and (guide.data.nav_title or guide.data.title) %}
+        <a href="{{ guide.url }}" class="guide-card" style="text-decoration: none; color: inherit;">
+          <div>
+            <span class="guide-badge">זכויות, משפט וחירום</span>
+            <h4>{{ guide.data.title or guide.data.nav_title }}</h4>
+            {% if guide.data.lead %}<p>{{ guide.data.lead }}</p>{% endif %}
+          </div>
+          <span class="btn-read">לקריאת המדריך ←</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
 </div>
-
-<style>
-  .guides-hub__header {
-    margin: 1.5rem 0 2rem;
-  }
-
-  .guides-hub__header h1 {
-    margin: 0 0 0.65rem;
-  }
-
-  .guides-hub__header p {
-    margin: 0;
-    line-height: 1.7;
-    max-width: 65ch;
-  }
-
-  .guides-group {
-    margin-bottom: 2.5rem;
-  }
-
-  .guides-group h2 {
-    margin: 0 0 1rem;
-  }
-
-  .guides-group--highlight {
-    background: #faf6f0;
-    border: 2px solid #8c3b19;
-    border-radius: 20px;
-    padding: 1.75rem;
-  }
-
-  .guides-group__badge {
-    display: inline-block;
-    background: #8c3b19;
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    margin-bottom: 0.65rem;
-  }
-
-  .guides-group__intro {
-    margin: 0 0 1.25rem;
-    line-height: 1.7;
-    max-width: 65ch;
-  }
-
-  .guides-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.25rem;
-  }
-
-  .guide-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 16px;
-    padding: 1.35rem;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .guide-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-  }
-
-  .guide-card h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.15rem;
-    line-height: 1.35;
-  }
-
-  .guide-card p {
-    margin: 0 0 1rem;
-    line-height: 1.6;
-    opacity: 0.85;
-  }
-
-  .guide-card__link {
-    font-weight: 600;
-    color: #8c3b19;
-  }
-
-  @media (max-width: 640px) {
-    .guides-group--highlight {
-      padding: 1.25rem;
-    }
-  }
-</style>
